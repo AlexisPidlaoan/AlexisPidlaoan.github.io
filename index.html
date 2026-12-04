@@ -51,6 +51,7 @@
     @keyframes blink { 50% { opacity: 0; } }
     .avatar {
       width: 190px; height: 190px; border-radius: 50%;
+      object-fit: cover;
       display: grid; place-items: center; font-size: 4rem; font-weight: 800; color: var(--bg);
       background: linear-gradient(135deg, var(--glow), var(--fun2));
       box-shadow: 0 0 0 6px rgba(91,192,190,.2), 0 0 40px rgba(91,192,190,.5);
@@ -146,8 +147,8 @@
         </div>
       </div>
       <div class="col-lg-5 order-1 order-lg-2">
-        <!-- Replace the initials with <img src="your-photo.jpg" class="avatar" alt="Alexis Pidlaoan"> -->
-        <div class="avatar">AP</div>
+        <img src="photo.jpg" class="avatar" alt="Alexis Pidlaoan">
+      </div>
       </div>
     </div>
   </div>
