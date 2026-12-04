@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexis Pidlaoan | Portfolio</title>
+  <meta name="description" content="Portfolio of Alexis Pidlaoan, BS Information Technology student at New Era University.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B132B;
+      --widget: #3A506B;
+      --glow: #5BC0BE;
+      --fun: #7CD5C7;
+      --fun2: #AAFFC7;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(91,192,190,.28), transparent 60%),
+        radial-gradient(700px 500px at -10% 40%, rgba(91,192,190,.15), transparent 60%),
+        radial-gradient(800px 500px at 100% 100%, rgba(124,213,199,.15), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: #e8f1f2;
+      min-height: 100vh;
+    }
+    .navbar { background: rgba(11,19,43,.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(91,192,190,.3); }
+    .navbar-brand { color: var(--fun2) !important; font-weight: 700; letter-spacing: .5px; }
+    .nav-link { color: #cfe3e2 !important; }
+    .nav-link:hover { color: var(--fun2) !important; }
+    .navbar-toggler { border-color: var(--glow); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    section { padding: 5rem 0 2rem; scroll-margin-top: 60px; }
+    .section-title {
+      font-weight: 700; margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--glow), var(--fun2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero { padding-top: 8rem; padding-bottom: 3rem; }
+    .hero h1 { font-weight: 800; font-size: clamp(2.2rem, 6vw, 4rem); }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--glow), var(--fun), var(--fun2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .typed::after { content: "|"; color: var(--fun2); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .avatar {
+      width: 190px; height: 190px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 4rem; font-weight: 800; color: var(--bg);
+      background: linear-gradient(135deg, var(--glow), var(--fun2));
+      box-shadow: 0 0 0 6px rgba(91,192,190,.2), 0 0 40px rgba(91,192,190,.5);
+      margin: auto;
+    }
+
+    /* Widgets */
+    .widget {
+      background: var(--widget);
+      border: 1px solid var(--glow);
+      border-radius: 16px;
+      box-shadow: 0 0 14px rgba(91,192,190,.25);
+      transition: transform .25s, box-shadow .25s;
+      height: 100%;
+    }
+    .widget:hover { transform: translateY(-4px); box-shadow: 0 0 26px rgba(91,192,190,.55); }
+    .widget a { color: var(--fun2); text-decoration: none; }
+    .widget a:hover { color: #fff; text-decoration: underline; }
+
+    .btn-glow {
+      background: linear-gradient(90deg, var(--glow), var(--fun2));
+      color: var(--bg); font-weight: 700; border: 0; border-radius: 50px; padding: .6rem 1.6rem;
+      box-shadow: 0 0 18px rgba(91,192,190,.5);
+    }
+    .btn-glow:hover { color: var(--bg); filter: brightness(1.1); transform: translateY(-2px); }
+    .btn-outline-glow {
+      border: 1px solid var(--glow); color: var(--fun2); border-radius: 50px; padding: .6rem 1.6rem;
+    }
+    .btn-outline-glow:hover { background: rgba(91,192,190,.2); color: #fff; }
+
+    .chip {
+      display: inline-block; padding: .3rem .8rem; margin: .2rem;
+      border-radius: 50px; font-size: .85rem;
+      background: rgba(11,19,43,.55); border: 1px solid var(--fun); color: var(--fun2);
+    }
+    .tag {
+      display: inline-block; padding: .15rem .6rem; border-radius: 50px; font-size: .75rem;
+      background: rgba(170,255,199,.15); color: var(--fun2); border: 1px solid rgba(170,255,199,.4);
+    }
+    .list-clean { list-style: none; padding: 0; margin: 0; }
+    .list-clean li { padding: .5rem 0; border-bottom: 1px dashed rgba(91,192,190,.35); }
+    .list-clean li:last-child { border-bottom: 0; }
+    .list-clean li::before { content: "▹ "; color: var(--fun2); }
+
+    .award-year { color: var(--fun2); font-weight: 700; font-size: .85rem; }
+    .project-thumb {
+      height: 140px; border-radius: 12px 12px 0 0;
+      background: linear-gradient(135deg, rgba(91,192,190,.4), rgba(11,19,43,.7));
+      display: grid; place-items: center; font-size: 2.5rem;
+    }
+    .placeholder-card { border-style: dashed; opacity: .85; }
+
+    footer { border-top: 1px solid rgba(91,192,190,.3); margin-top: 4rem; padding: 1.5rem 0; color: #a9c2c1; }
+    .text-soft { color: #cfe3e2; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">&lt;AP/&gt;</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#awards">Awards</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 order-2 order-lg-1">
+        <p class="mb-2" style="color: var(--fun2);">👋 Hello, I'm</p>
+        <h1 class="gradient-text">Alexis Pidlaoan</h1>
+        <h4 class="mt-2 text-soft"><span class="typed" id="typed"></span></h4>
+        <p class="mt-3 text-soft">
+          A Bachelor of Science in Information Technology student at New Era University,
+          passionate about databases, data analytics, and cloud technologies.
+        </p>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          <a href="#projects" class="btn btn-glow">View Projects</a>
+          <a href="#contact" class="btn btn-outline-glow">Get in Touch</a>
+        </div>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2">
+        <!-- Replace the initials with <img src="your-photo.jpg" class="avatar" alt="Alexis Pidlaoan"> -->
+        <div class="avatar">AP</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="widget p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div>
+          <h5 class="mb-1">Bachelor of Science in Information Technology</h5>
+          <div class="text-soft">New Era University</div>
+        </div>
+        <span class="tag">2024 – Present</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">Skillset</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="widget p-4">
+          <h5 class="mb-3">💻 Programming</h5>
+          <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="widget p-4">
+          <h5 class="mb-3">🗄️ Databases</h5>
+          <span class="chip">IBM Db2 Cloud</span><span class="chip">PHP</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="widget p-4">
+          <h5 class="mb-3">🛠️ Tools</h5>
+          <span class="chip">Jaspersoft Studio</span><span class="chip">Pentaho</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Firebase</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="widget p-4">
+          <h5 class="mb-3">🔧 Other</h5>
+          <span class="chip">Computer System Servicing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="row g-4" id="project-grid">
+
+      <!-- Copy this card block for each new project -->
+      <div class="col-md-6 col-lg-4">
+        <div class="widget placeholder-card">
+          <div class="project-thumb">🚀</div>
+          <div class="p-4">
+            <h5>Project Title</h5>
+            <p class="text-soft small">A short description of what this project does and the problem it solves.</p>
+            <div class="mb-3">
+              <span class="tag">Tech 1</span> <span class="tag">Tech 2</span>
+            </div>
+            <a href="#" class="me-3">Live Demo ↗</a>
+            <a href="#">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="widget placeholder-card">
+          <div class="project-thumb">✨</div>
+          <div class="p-4">
+            <h5>Coming Soon</h5>
+            <p class="text-soft small">More projects will be added here.</p>
+            <span class="tag">In progress</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="widget p-4">
+      <ul class="list-clean">
+        <li><a href="https://courses.cognitiveclass.ai/certificates/9ac4115c3db84a2e93f656cce5c10b4b" target="_blank" rel="noopener">NoSQL and DBaaS 101</a> <span class="tag ms-1">2026</span></li>
+        <li><a href="https://www.sololearn.com/certificates/CC-PYF7SEEF" target="_blank" rel="noopener">Sololearn: Data Analytics with AI</a> <span class="tag ms-1">2026</span></li>
+        <li><a href="https://courses.cognitiveclass.ai/certificates/c00c07ea70414e0088f36c694ee27e86" target="_blank" rel="noopener">SQL and Relational Databases 101</a> <span class="tag ms-1">2025</span></li>
+        <li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=B3423A121C632667D58F845D7398A1D0D76CAFA96F8AFF5A84BAAE584705AB46" target="_blank" rel="noopener">Oracle Cloud Infrastructure 2025 Certified Associate</a> <span class="tag ms-1">2025</span></li>
+        <li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=0A8FB34B4086F3B5C4C1FFD94C655506CB1D06CED9297B6E2344545A55D3A85F" target="_blank" rel="noopener">Oracle Data Platform 2025 Foundations Associate</a> <span class="tag ms-1">2025</span></li>
+        <li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=72D8033279C1A2F6ECEE9BD8B7C84FAA74FC69FA0BE815B31E0014537FBB5CA3" target="_blank" rel="noopener">Oracle AI Foundations Associate</a> <span class="tag ms-1">2025</span></li>
+        <li>National Certificate II Computer System Servicing <span class="tag ms-1">2023</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <h2 class="section-title">Awards</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="widget p-4">
+          <h5 class="mb-3">🎓 Academic</h5>
+          <ul class="list-clean">
+            <li>President's Lister <span class="award-year">(2025 – 2026)</span></li>
+            <li>Dean's Lister <span class="award-year">(2024 – 2025)</span></li>
+            <li>NSTP Academic Award <span class="award-year">(2025)</span></li>
+            <li>Grade 12 With High Honors <span class="award-year">(2024)</span></li>
+            <li>Consistent Honors Grade 6 – Grade 11 <span class="award-year">(2018 – 2023)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="widget p-4">
+          <h5 class="mb-3">🏆 Leadership &amp; Recognition</h5>
+          <ul class="list-clean">
+            <li>Service Award <span class="award-year">(2026)</span></li>
+            <li>5th Best Research Paper, Research Colloquium <span class="award-year">(2024)</span></li>
+            <li>6th Best Presentation, Research Colloquium <span class="award-year">(2024)</span></li>
+            <li>TVL Vice Governor, Student Government <span class="award-year">(2024)</span></li>
+            <li>Grade 10 Representative, Student Council <span class="award-year">(2022)</span></li>
+            <li>Quick 2 Game Champion <span class="award-year">(2018)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">You may reach me at</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="widget p-4 text-center">
+          <div class="fs-1">💼</div>
+          <h5>LinkedIn</h5>
+          <a href="https://www.linkedin.com/in/apidlaoan/" target="_blank" rel="noopener">Alexis Pidlaoan</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="widget p-4 text-center">
+          <div class="fs-1">✉️</div>
+          <h5>Email</h5>
+          <a href="mailto:alexispidlaoann@gmail.com">alexispidlaoann@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="text-center">
+  <div class="container">&copy; <span id="year"></span> Alexis Pidlaoan. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Simple typing effect
+  const roles = ['IT Student', 'Database Enthusiast', 'Data Analytics Learner', 'Cloud Learner'];
+  const el = document.getElementById('typed');
+  let r = 0, c = 0, del = false;
+  (function tick() {
+    const word = roles[r];
+    el.textContent = word.slice(0, c);
+    if (!del && c === word.length) { del = true; return setTimeout(tick, 1400); }
+    if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 40 : 90);
+  })();
+</script>
+</body>
+</html>
