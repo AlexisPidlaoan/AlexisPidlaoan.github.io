@@ -82,6 +82,31 @@
     }
     .btn-outline-glow:hover { background: rgba(91,192,190,.2); color: #fff; }
 
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .45rem .75rem;
+      border-radius: 12px;
+      font-size: .9rem;
+      background: rgba(11,19,43,.55);
+      border: 1px solid rgba(124,213,199,.45);
+      color: var(--fun2);
+    }
+    .skill-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border-radius: 5px;
+      background: rgba(255,255,255,.92);
+      padding: 2px;
+      flex-shrink: 0;
+    }
     .chip {
       display: inline-block; padding: .3rem .8rem; margin: .2rem;
       border-radius: 50px; font-size: .85rem;
@@ -147,7 +172,7 @@
         </div>
       </div>
       <div class="col-lg-5 order-1 order-lg-2">
-        <img src="photo.jpg" class="avatar" alt="Alexis Pidlaoan">
+        <img src="logos/photo.jpg" class="avatar" alt="Alexis Pidlaoan">
       </div>
     </div>
   </div>
@@ -196,21 +221,71 @@
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
           <h5 class="mb-3">💻 Programming</h5>
-          <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Python</span>
+          <div class="skill-list">
+            <div class="skill-item">
+              <img src="logos/programming/Java.png" alt="Java logo" class="skill-logo">
+              <span>Java</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/programming/Javascript.png" alt="JavaScript logo" class="skill-logo">
+              <span>JavaScript</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/programming/Python.png" alt="Python logo" class="skill-logo">
+              <span>Python</span>
+            </div>
+          </div>
         </div>
       </div>
+
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
           <h5 class="mb-3">🗄️ Databases</h5>
-          <span class="chip">IBM Db2 Cloud</span><span class="chip">PHP</span>
+          <div class="skill-list">
+            <div class="skill-item">
+              <img src="logos/Databases/IBM Db2 Cloud.png" alt="IBM Db2 Cloud logo" class="skill-logo">
+              <span>IBM Db2 Cloud</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/Databases/PHP.png" alt="PHP logo" class="skill-logo">
+              <span>PHP</span>
+            </div>
+          </div>
         </div>
       </div>
+
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
           <h5 class="mb-3">🛠️ Tools</h5>
-          <span class="chip">Jaspersoft Studio</span><span class="chip">Pentaho</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Firebase</span>
+          <div class="skill-list">
+            <div class="skill-item">
+              <img src="logos/Tools/Jaspersoft.png" alt="Jaspersoft Studio logo" class="skill-logo">
+              <span>Jaspersoft Studio</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/Tools/Pentaho.png" alt="Pentaho logo" class="skill-logo">
+              <span>Pentaho</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/Tools/HTML.png" alt="HTML logo" class="skill-logo">
+              <span>HTML</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/Tools/CSS.png" alt="CSS logo" class="skill-logo">
+              <span>CSS</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/Tools/Firebase.png" alt="Firebase logo" class="skill-logo">
+              <span>Firebase</span>
+            </div>
+            <div class="skill-item">
+              <img src="logos/Tools/Figma.png" alt="Figma logo" class="skill-logo">
+              <span>Figma</span>
+            </div>
+          </div>
         </div>
       </div>
+
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
           <h5 class="mb-3">🔧 Other</h5>
