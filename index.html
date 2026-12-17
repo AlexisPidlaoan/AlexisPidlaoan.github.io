@@ -14,45 +14,118 @@
       --fun: #7CD5C7;
       --fun2: #AAFFC7;
     }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       background:
-        radial-gradient(900px 500px at 85% -10%, rgba(91,192,190,.28), transparent 60%),
-        radial-gradient(700px 500px at -10% 40%, rgba(91,192,190,.15), transparent 60%),
-        radial-gradient(800px 500px at 100% 100%, rgba(124,213,199,.15), transparent 60%),
+        radial-gradient(60vw 40vw at 85% -10%, rgba(91,192,190,.28), transparent 60%),
+        radial-gradient(50vw 35vw at -10% 40%, rgba(91,192,190,.15), transparent 60%),
+        radial-gradient(55vw 40vw at 100% 100%, rgba(124,213,199,.15), transparent 60%),
         var(--bg);
       background-attachment: fixed;
       color: #e8f1f2;
+      font-size: 1rem;
       min-height: 100vh;
     }
-    .navbar { background: rgba(11,19,43,.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(91,192,190,.3); }
-    .navbar-brand { color: var(--fun2) !important; font-weight: 700; letter-spacing: .5px; }
-    .nav-link { color: #cfe3e2 !important; }
+
+    /* Full-width responsive wrapper using % and vw */
+    .fluid-wrap {
+      width: 100%;
+      padding-inline: 5vw;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(11,19,43,.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(91,192,190,.3);
+      padding-block: 0.75rem;
+    }
+    .navbar-brand {
+      color: var(--fun2) !important;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+    }
+    .nav-link {
+      color: #cfe3e2 !important;
+      font-size: 0.95rem;
+    }
     .nav-link:hover { color: var(--fun2) !important; }
-    .navbar-toggler { border-color: var(--glow); }
+    .navbar-toggler { border: 1px solid var(--glow); }
     .navbar-toggler-icon { filter: invert(1); }
 
-    section { padding: 5rem 0 2rem; scroll-margin-top: 60px; }
+    section {
+      width: 100%;
+      padding-block: 5rem 2rem;
+      scroll-margin-top: 4.5rem;
+    }
     .section-title {
-      font-weight: 700; margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      margin-bottom: 1.5rem;
       background: linear-gradient(90deg, var(--glow), var(--fun2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       display: inline-block;
     }
 
     /* Hero */
-    .hero { padding-top: 8rem; padding-bottom: 3rem; }
-    .hero h1 { font-weight: 800; font-size: clamp(2.2rem, 6vw, 4rem); }
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 6rem;
+      padding-bottom: 3rem;
+    }
+    .hero h1 {
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.1;
+    }
+    .hero h4 {
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+    }
+    .hero p {
+      font-size: clamp(1rem, 1.2vw, 1.15rem);
+      max-width: 90%;
+    }
     .gradient-text {
       background: linear-gradient(90deg, var(--glow), var(--fun), var(--fun2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .typed::after { content: "|"; color: var(--fun2); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+    .typed::after {
+      content: "|";
+      color: var(--fun2);
+      animation: blink 1s steps(1) infinite;
+      margin-left: 0.15em;
+    }
     @keyframes blink { 50% { opacity: 0; } }
+
     .avatar {
-      width: 190px; height: 190px; border-radius: 50%;
+      width: 100%;
+      max-width: 16rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
       object-fit: cover;
-      display: grid; place-items: center; font-size: 4rem; font-weight: 800; color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--bg);
       background: linear-gradient(135deg, var(--glow), var(--fun2));
       box-shadow: 0 0 0 6px rgba(91,192,190,.2), 0 0 40px rgba(91,192,190,.5);
       margin: auto;
@@ -64,68 +137,97 @@
       border: 1px solid var(--glow);
       border-radius: 16px;
       box-shadow: 0 0 14px rgba(91,192,190,.25);
-      transition: transform .25s, box-shadow .25s;
+      transition: transform .25s ease, box-shadow .25s ease;
+      width: 100%;
       height: 100%;
     }
-    .widget:hover { transform: translateY(-4px); box-shadow: 0 0 26px rgba(91,192,190,.55); }
-    .widget a { color: var(--fun2); text-decoration: none; }
-    .widget a:hover { color: #fff; text-decoration: underline; }
+    .widget:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 26px rgba(91,192,190,.55);
+    }
+    .widget h5 {
+      font-size: 1.2rem;
+    }
+    .widget a {
+      color: var(--fun2);
+      text-decoration: none;
+    }
+    .widget a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
 
+    /* Buttons (em padding, rem font size) */
     .btn-glow {
       background: linear-gradient(90deg, var(--glow), var(--fun2));
-      color: var(--bg); font-weight: 700; border: 0; border-radius: 50px; padding: .6rem 1.6rem;
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 1rem;
+      border: 0;
+      border-radius: 50px;
+      padding: 0.7em 1.75em;
       box-shadow: 0 0 18px rgba(91,192,190,.5);
     }
-    .btn-glow:hover { color: var(--bg); filter: brightness(1.1); transform: translateY(-2px); }
-    .btn-outline-glow {
-      border: 1px solid var(--glow); color: var(--fun2); border-radius: 50px; padding: .6rem 1.6rem;
+    .btn-glow:hover {
+      color: var(--bg);
+      filter: brightness(1.1);
+      transform: translateY(-2px);
     }
-    .btn-outline-glow:hover { background: rgba(91,192,190,.2); color: #fff; }
+    .btn-outline-glow {
+      border: 1px solid var(--glow);
+      color: var(--fun2);
+      font-size: 1rem;
+      border-radius: 50px;
+      padding: 0.7em 1.75em;
+    }
+    .btn-outline-glow:hover {
+      background: rgba(91,192,190,.2);
+      color: #fff;
+    }
 
-    /* Skills Logo Grid & Tooltip */
+    /* Skills: Borderless larger logos with hover tooltip */
     .skill-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      align-items: center;
+      gap: 1.25rem;
+      width: 100%;
     }
     .skill-item {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 68px;
-      height: 68px;
-      padding: 10px;
-      border-radius: 14px;
-      background: rgba(11,19,43,.55);
-      border: 1px solid var(--fun);
+      background: transparent;
+      border: none;
+      padding: 0;
       cursor: default;
-      transition: transform .2s, border-color .2s, box-shadow .2s;
+      transition: transform .2s ease, filter .2s ease;
     }
     .skill-logo {
-      width: 46px;
-      height: 46px;
+      width: clamp(3.5rem, 4.5vw, 4.5rem);
+      height: clamp(3.5rem, 4.5vw, 4.5rem);
       object-fit: contain;
-      border-radius: 6px;
+      display: block;
+      transition: transform .2s ease, filter .2s ease;
     }
-    .skill-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--fun2);
-      box-shadow: 0 0 12px rgba(91,192,190,.4);
+    .skill-item:hover .skill-logo {
+      transform: translateY(-4px) scale(1.08);
+      filter: drop-shadow(0 6px 14px rgba(170,255,199,.45));
     }
     .skill-item::after {
       content: attr(data-tooltip);
       position: absolute;
-      bottom: calc(100% + 8px);
+      bottom: calc(100% + 0.6rem);
       left: 50%;
       transform: translateX(-50%) translateY(4px);
       background: #0B132B;
       color: var(--fun2);
       border: 1px solid var(--glow);
       box-shadow: 0 4px 14px rgba(0,0,0,.45);
-      padding: .25rem .65rem;
+      padding: 0.3em 0.75em;
       border-radius: 8px;
-      font-size: .78rem;
+      font-size: 0.85rem;
       font-weight: 600;
       white-space: nowrap;
       opacity: 0;
@@ -139,35 +241,74 @@
     }
 
     .chip {
-      display: inline-block; padding: .3rem .8rem; margin: .2rem;
-      border-radius: 50px; font-size: .85rem;
-      background: rgba(11,19,43,.55); border: 1px solid var(--fun); color: var(--fun2);
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      margin: 0.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      background: rgba(11,19,43,.55);
+      border: 1px solid var(--fun);
+      color: var(--fun2);
     }
     .tag {
-      display: inline-block; padding: .15rem .6rem; border-radius: 50px; font-size: .75rem;
-      background: rgba(170,255,199,.15); color: var(--fun2); border: 1px solid rgba(170,255,199,.4);
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      background: rgba(170,255,199,.15);
+      color: var(--fun2);
+      border: 1px solid rgba(170,255,199,.4);
     }
-    .list-clean { list-style: none; padding: 0; margin: 0; }
-    .list-clean li { padding: .5rem 0; border-bottom: 1px dashed rgba(91,192,190,.35); }
+    .list-clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .list-clean li {
+      padding: 0.55rem 0;
+      font-size: 0.98rem;
+      border-bottom: 1px dashed rgba(91,192,190,.35);
+    }
     .list-clean li:last-child { border-bottom: 0; }
-    .list-clean li::before { content: "▹ "; color: var(--fun2); }
-
-    .award-year { color: var(--fun2); font-weight: 700; font-size: .85rem; }
-    .project-thumb {
-      height: 140px; border-radius: 12px 12px 0 0;
-      background: linear-gradient(135deg, rgba(91,192,190,.4), rgba(11,19,43,.7));
-      display: grid; place-items: center; font-size: 2.5rem;
+    .list-clean li::before {
+      content: "▹ ";
+      color: var(--fun2);
     }
-    .placeholder-card { border-style: dashed; opacity: .9; }
 
-    footer { border-top: 1px solid rgba(91,192,190,.3); margin-top: 4rem; padding: 1.5rem 0; color: #a9c2c1; }
+    .award-year {
+      color: var(--fun2);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .project-thumb {
+      width: 100%;
+      height: 9rem;
+      border-radius: 15px 15px 0 0;
+      background: linear-gradient(135deg, rgba(91,192,190,.4), rgba(11,19,43,.7));
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+    }
+    .placeholder-card {
+      border-style: dashed;
+      opacity: 0.9;
+    }
+
+    footer {
+      width: 100%;
+      border-top: 1px solid rgba(91,192,190,.3);
+      margin-top: 4rem;
+      padding-block: 1.5rem;
+      font-size: 0.9rem;
+      color: #a9c2c1;
+    }
     .text-soft { color: #cfe3e2; }
   </style>
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
+  <div class="fluid-wrap d-flex flex-wrap align-items-center justify-content-between">
     <a class="navbar-brand" href="#home">&lt;AP/&gt;</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -188,7 +329,7 @@
 
 <!-- HERO -->
 <header id="home" class="hero">
-  <div class="container">
+  <div class="fluid-wrap">
     <div class="row align-items-center g-5">
       <div class="col-lg-7 order-2 order-lg-1">
         <h1 class="gradient-text">Alexis Pidlaoan</h1>
@@ -202,14 +343,14 @@
           <a href="#contact" class="btn btn-outline-glow">Get in Touch</a>
         </div>
       </div>
-      <div class="col-lg-5 order-1 order-lg-2">
+      <div class="col-lg-5 order-1 order-lg-2 text-center">
         <img src="photo.jpg" class="avatar" alt="Alexis Pidlaoan">
       </div>
     </div>
   </div>
 </header>
 
-<main class="container">
+<main class="fluid-wrap">
 
   <!-- EDUCATION -->
   <section id="education">
@@ -251,7 +392,7 @@
     <div class="row g-4">
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
-          <h5 class="mb-3">💻 Programming</h5>
+          <h5 class="mb-4">💻 Programming</h5>
           <div class="skill-list">
             <div class="skill-item" data-tooltip="Java">
               <img src="logos/programming/Java.png" alt="Java" class="skill-logo">
@@ -268,7 +409,7 @@
 
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
-          <h5 class="mb-3">🗄️ Databases</h5>
+          <h5 class="mb-4">🗄️ Databases</h5>
           <div class="skill-list">
             <div class="skill-item" data-tooltip="IBM Db2 Cloud">
               <img src="logos/Databases/IBM Db2 Cloud.png" alt="IBM Db2 Cloud" class="skill-logo">
@@ -282,7 +423,7 @@
 
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
-          <h5 class="mb-3">🛠️ Tools</h5>
+          <h5 class="mb-4">🛠️ Tools</h5>
           <div class="skill-list">
             <div class="skill-item" data-tooltip="Jaspersoft Studio">
               <img src="logos/Tools/Jaspersoft.png" alt="Jaspersoft Studio" class="skill-logo">
@@ -308,7 +449,7 @@
 
       <div class="col-md-6 col-lg-3">
         <div class="widget p-4">
-          <h5 class="mb-3">🔧 Other</h5>
+          <h5 class="mb-4">🔧 Other</h5>
           <span class="chip">Computer System Servicing</span>
         </div>
       </div>
@@ -321,7 +462,7 @@
     <div class="row g-4" id="project-grid">
 
       <!-- NEU Library -->
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-3">
         <div class="widget">
           <div class="project-thumb">📚</div>
           <div class="p-4">
@@ -339,7 +480,7 @@
       </div>
 
       <!-- HormoCare Smartwatch Concept -->
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-3">
         <div class="widget">
           <div class="project-thumb">⌚</div>
           <div class="p-4">
@@ -355,7 +496,7 @@
       </div>
 
       <!-- HormoCare Website Concept -->
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-3">
         <div class="widget">
           <div class="project-thumb">💻</div>
           <div class="p-4">
@@ -371,7 +512,7 @@
       </div>
 
       <!-- Lexisa's All Pastries and Wares -->
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6 col-lg-3">
         <div class="widget placeholder-card">
           <div class="project-thumb">🥐</div>
           <div class="p-4">
@@ -459,7 +600,7 @@
 </main>
 
 <footer class="text-center">
-  <div class="container">&copy; <span id="year"></span> Alexis Pidlaoan. All rights reserved.</div>
+  <div class="fluid-wrap">&copy; <span id="year"></span> Alexis Pidlaoan. All rights reserved.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
